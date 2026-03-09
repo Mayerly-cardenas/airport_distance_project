@@ -1,0 +1,238 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Distancia entre Aeropuertos</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
+    <link href = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" >
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-pY1bXnY6kK1OQm2qk7q9aE3Ykqz5j2sV1cZr2JQ1u6l5xQk6K7ZQ2Yx9Nm1hO4fG2b7a4Y3w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="{% static 'css/airport_distance.css' %}?v=4">
+</head>
+
+<body>
+
+<div class="app-background py-5">
+  <div class="container app-container">
+
+    <header class="text-center mb-4">
+            <div class="d-flex justify-content-center align-items-center mb-3 flex-column">
+            <div class="brand-logo me-0 mb-3"><i class="fa-solid fa-location-dot fa-lg"></i></div>
+            <div class="text-center">
+                <h1 class="hero-title mb-0">🌐 Calculadora de Distancias</h1>
+                <p class="hero-subtitle mb-0">Entre aeropuertos del mundo ✈️</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="card form-shell shadow-sm mb-4">
+        <div class="card-body p-4 p-md-5">
+
+            <form method="post" action="">
+
+                {% csrf_token %}
+
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-5">
+                        <label for="aeropuerto_origen" class="form-label mb-1">AEROPUERTO DE ORIGEN</label>
+                        <div class="form-select-like">
+                            <input
+                                type="text"
+                                id="aeropuerto_origen"
+                                name="aeropuerto_origen"
+                                class="form-control form-control-lg text-uppercase bg-transparent text-white text-center iata-input"
+                                placeholder="IATA (ej. LAX)"
+                                maxlength="3"
+                                value="{{aeropuerto_origen}}"
+                                required
+                                aria-label="Código IATA del aeropuerto de origen"
+                            >
+                            <span class="select-caret"><i class="fa-solid fa-chevron-down"></i></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2 text-center d-flex align-items-center justify-content-center">
+                        <button type="button" class="btn btn-swap btn-circle" title="Intercambiar aeropuertos">
+                            <i class="fa-solid fa-arrow-up-arrow-down fa-lg"></i>
+                        </button>
+                    </div>
+
+                    <div class="col-md-5">
+                        <label for="aeropuerto_destino" class="form-label mb-1">AEROPUERTO DE DESTINO</label>
+                        <div class="form-select-like">
+                            <input
+                                type="text"
+                                id="aeropuerto_destino"
+                                name="aeropuerto_destino"
+                                class="form-control form-control-lg text-uppercase bg-transparent text-white text-center iata-input"
+                                placeholder="IATA (ej. NRT)"
+                                maxlength="3"
+                                value="{{aeropuerto_destino}}"
+                                required
+                                aria-label="Código IATA del aeropuerto de destino"
+                            >
+                            <span class="select-caret"><i class="fa-solid fa-chevron-down"></i></span>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="d-grid mt-3">
+                            <button type="submit" class="btn btn-calculate-grad btn-lg rounded-3 fw-bold text-white">
+                                <i class="fa-solid fa-plane-departure me-2"></i> CALCULAR DISTANCIA
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="popular-routes text-center mt-3">
+        <p class="popular-title text-muted">📌 Rutas populares para probar:</p>
+        <div class="d-flex justify-content-center gap-2 flex-wrap mt-2">
+            <span class="badge bg-light text-muted px-3 py-2">JFK → LAX</span>
+            <span class="badge bg-light text-muted px-3 py-2">MAD → BCN</span>
+            <span class="badge bg-light text-muted px-3 py-2">LHR → JFK</span>
+            <span class="badge bg-light text-muted px-3 py-2">SYD → LAX</span>
+        </div>
+    </div>
+
+    {% if error %}
+    <div class="alert alert-danger alert-dismissible mt-4" role="alert">
+        <strong> Error:</strong> {{ error }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" ></button>
+    </div>
+    {% endif %}
+
+    {% if resultado %}
+    <div class="card result-card mt-4">
+
+        <div class="card-header text-white">
+            <h5 class="mb-0">✅ Resultados del Cálculo</h5>
+        </div>
+
+        <div class="card-body p-4">
+
+        <div class="row mb-3">
+
+                <div class="col-md-5">
+                <p class="text-muted small mb-1 text-uppercase fw-semibold">Origen</p>
+                <p class="mb-0">
+                    <span class="iata-badge fs-6 me-2">
+                        {{ resultado.aeropuerto_origen.codigo }}
+                        </span>
+                        <strong>{{ resultado.aeropuerto_origen.nombre }}</strong>
+
+                    </p>
+                    <p class="text-muted small mt-1">
+                        {{ resultado.aeropuerto_origen.ciudad }},
+                        {{ resultado.aeropuerto_origen.pais }}
+
+                    </p>
+                </div>
+
+                <div class="col-md-2 d-flex align-items-center justify-content-center ">
+                    <span class="fs-2 text-primary">→</span>
+                </div>
+
+                <div class="col-md-5">
+                    <p class="text-muted small mb-1 text-uppercase fw-semibold">Destino</p>
+                    <p class="mb-0">
+                        <span class="iata-badge fs-6 me-2">
+                            {{ resultado.aeropuerto_destino.codigo }}
+                        </span>
+                        <strong>{{ resultado.aeropuerto_destino.nombre }}</strong>
+                    </p>
+                    <p class="text-muted small mt-1">
+                        {{ resultado.aeropuerto_destino.ciudad }},
+                        {{ resultado.aeropuerto_destino.pais }}
+                    </p>
+                </div>
+            </div>
+
+            <hr>
+
+            <!-- TABLA DE DISTANCIAS -->
+
+            <h6 class="text-muted text-uppercase fw-semibold mb-3">📏Distancias Calculadas</h6>
+            <div class="row g-3 text-center">
+
+                <div class="col-md-4">
+                    <div class="p-3 stat-box rounded">
+                        <div class="value">{{ resultado.distancia_km }}</div>
+                        <div class="label">Kilómetros</div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="p-3 stat-box rounded">
+                        <div class="value">{{ resultado.distancia_millas }}</div>
+                        <div class="label">Millas</div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="p-3 stat-box rounded">
+                        <div class="value">{{ resultado.distancia_millas_nauticas }}</div>
+                        <div class="label">Millas Náuticas</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Mejora de inputs IATA: mayúsculas automáticas, validación ligera y rellenado desde las rutas populares
+    (function(){
+        function toIata(v){
+            return (v||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,3);
+        }
+
+        const origin = document.getElementById('aeropuerto_origen');
+        const dest = document.getElementById('aeropuerto_destino');
+
+        if(origin){
+            origin.addEventListener('input', (e)=>{ e.target.value = toIata(e.target.value); });
+            origin.addEventListener('blur', (e)=>{ e.target.value = toIata(e.target.value); });
+        }
+        if(dest){
+            dest.addEventListener('input', (e)=>{ e.target.value = toIata(e.target.value); });
+            dest.addEventListener('blur', (e)=>{ e.target.value = toIata(e.target.value); });
+        }
+
+        // Rellenar desde los badges populares
+        document.querySelectorAll('.popular-routes .badge').forEach(function(b){
+            b.style.cursor = 'pointer';
+            b.addEventListener('click', function(){
+                // Texto esperado: "JFK → LAX" o "JFK -> LAX"
+                const text = b.textContent || b.innerText;
+                const parts = text.split(/→|->|–|—|>/).map(p=>p.trim()).filter(Boolean);
+                if(parts.length>=2){
+                    origin.value = toIata(parts[0]);
+                    dest.value = toIata(parts[1]);
+                }
+                origin.focus();
+            });
+        });
+
+        // Opcional: intercambio rápido al pulsar el botón
+        const swapBtn = document.querySelector('.btn-swap');
+        if(swapBtn){
+            swapBtn.addEventListener('click', function(){
+                const tmp = origin.value;
+                origin.value = dest.value;
+                dest.value = tmp;
+                origin.focus();
+            });
+        }
+    })();
+</script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+/* Estilos profesionales para la Calculadora de Distancia */
+:root{
+  /* Fondo y paleta */
+  --bg-deep:#041027; /* deep navy */
+  --bg-mid:#072045;  /* mid tone (royal blue base) */
+  --accent-a:#1e40af; /* royal blue (primary) */
+  --accent-b:#ff4d4f; /* vivid red (secondary) */
+  --glass: rgba(255,255,255,0.05);
+  --glass-border: rgba(255,255,255,0.06);
+  --text-main:#000000; /* texto negro puro */
+  --text-muted:#000000;
+  --muted-plain:#000000;
+  --success:#48c78e;
+  --danger:#ff6b6b;
+}
+
+html, body{
+  color:var(--text-main);
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: linear-gradient(120deg,var(--bg-mid) 0%, rgba(6,18,30,0.85) 40%, var(--bg-deep) 100%);
+  color:var(--text-main);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  font-size:16px;
+  border-radius:14px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.006));
+  border:1px solid rgba(255,255,255,0.04);
+  padding:28px 32px;
+  backdrop-filter: blur(10px) saturate(120%);
+  box-shadow: 0 10px 30px rgba(2,6,23,0.55);
+.app-background::before{
+  content:'';position:absolute;inset:0;border-radius:0;pointer-events:none;
+  background: linear-gradient(45deg, rgba(30,64,175,0.08) 0%, rgba(255,77,79,0.06) 50%, rgba(30,64,175,0.06) 100%);
+  mix-blend-mode:overlay;opacity:0.95;
+}
+.form-select-like{position:relative;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+.form-select-like .form-control{background:transparent;border:0;color:var(--text-main);padding:0;margin:0;font-size:16px;line-height:1.3}
+.form-select-like .form-control::placeholder{color:var(--text-main)}
+
+.brand-logo{width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;background:linear-gradient(135deg,var(--accent-a),var(--accent-b));box-shadow:0 30px 60px rgba(2,6,23,0.6);}
+.form-label{color:var(--text-main);font-size:14px;margin-bottom:8px;display:block;font-weight:700}
+.hero-subtitle{color:var(--text-muted);font-size:15px;margin-top:6px}
+
+.btn-swap{width:56px;height:56px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);color:var(--text-main)}
+.form-shell{
+  border-radius:18px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.006));
+  border:1px solid var(--glass-border);
+  padding:36px 36px 28px 36px;
+  backdrop-filter: blur(10px) saturate(120%);
+  box-shadow: 0 10px 40px rgba(2,6,23,0.55);
+}
+
+.form-select-like{position:relative;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));padding:14px 18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+.form-select-like .form-control{background:transparent;border:0;color:var(--text-main);padding:0;margin:0;font-size:15px;line-height:1.4}
+.form-select-like .form-control::placeholder{color:var(--text-muted)}
+.popular-title{color:var(--text-main);font-size:14px;font-weight:700}
+.badge.bg-light{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.04);color:var(--text-main);font-weight:700}
+.form-select-like .select-caret{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--text-muted)}
+
+.iata-badge{display:inline-block;background:linear-gradient(90deg,var(--accent-a),var(--accent-b));color:#000 !important;padding:8px 10px;border-radius:10px;font-weight:900;letter-spacing:1.5px}
+.form-label{color:rgba(236,245,255,0.88);font-size:13px;margin-bottom:8px;display:block}
+
+.btn-swap{width:56px;height:56px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);color:var(--text-main)}
+.result-card{border-radius:14px;border:1px solid rgba(255,255,255,0.04);background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.002));padding:22px}
+.result-card .card-header{background:transparent;border-top-left-radius:14px;border-top-right-radius:14px}
+.btn-calculate-grad{
+  font-weight:700; /* texto en negrita por defecto */
+  background:linear-gradient(90deg,var(--accent-a),var(--accent-b));
+  border:none;padding:14px 22px;border-radius:10px;color:#fff;font-weight:700;font-size:16px;letter-spacing:0.4px;
+  box-shadow: 0 8px 30px rgba(43,176,255,0.12);
+  *{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial !important;color:#000000 !important;font-weight:700 !important}
+.stat-box .value{color:var(--accent-b);font-weight:900;font-size:28px}
+.stat-box .label{color:var(--text-main);font-size:15px;margin-top:8px;font-weight:600}
+}
+.btn-calculate-grad:hover{filter:brightness(1.02);transform:translateY(-1px)}
+.btn-calculate-grad:focus{outline:3px solid rgba(43,176,255,0.14)}
+.btn-calculate-grad:active{transform:translateY(0)}
+
+.result-card .card-header h5{font-size:20px;color:var(--text-main);font-weight:900}
+.result-card .text-muted.small{color:var(--text-main);font-size:14px}
+.result-card strong{font-size:16px;color:var(--text-main);font-weight:700}
+.iata-badge{font-size:15px;padding:8px 12px}
+.hero-title{font-size:36px}
+.popular-title{color:var(--text-muted);font-size:13px}
+/* Forzar fuente y color negro en todo para consistencia */
+*{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial !important;color:#000000 !important}
+.badge.bg-light{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.04);color:var(--muted-plain)}
+
+/* IATA badge used in results */
+.iata-badge{display:inline-block;background:linear-gradient(90deg,var(--accent-a),var(--accent-b));color:#000 !important;padding:6px 8px;border-radius:8px;font-weight:800;letter-spacing:1px}
+
+.result-card{border-radius:14px;border:1px solid rgba(255,255,255,0.04);background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.002));padding:20px}
+.result-card .card-header{background:transparent;border-top-left-radius:12px;border-top-right-radius:12px}
+
+/* shadows */
+.shadow-sm{box-shadow:0 20px 50px rgba(2,6,23,0.6)!important}
+
+/* focus and accessible outlines */
+.form-control:focus{outline:none;box-shadow:0 8px 30px rgba(43,176,255,0.06);border-color:rgba(43,176,255,0.12)}
+
+/* route chips */
+.route-chip{background:transparent;border-radius:20px;padding:10px 14px;border:1px dashed rgba(255,255,255,0.03);font-weight:700;color:var(--text-muted)}
+
+/* small screens adjustments */
+@media (max-width:767px){
+  .brand-logo{width:64px;height:64px}
+  .btn-swap{width:48px;height:48px}
+  .hero-title{font-size:22px}
+  .app-container{padding:18px}
+}
+
+/* Utility: ensure links and buttons have good contrast */
+a, .btn-link{color:var(--accent-a)}
+
+/* Form inputs: improve contrast and spacing */
+input.form-control, textarea.form-control{
+  color:var(--text-main);
+  background:transparent;
+  border:0;
+  caret-color:var(--accent-a);
+}
+
+/* IATA inputs: centrado, mayor tamaño y espaciado de caracteres para legibilidad */
+.iata-input{font-size:20px;font-weight:700;letter-spacing:4px;padding:8px 0;text-align:center}
+.form-select-like .form-control:focus{background:transparent}
+
+/* Statistic boxes (distancias) */
+.stat-box{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);padding:18px}
+.stat-box .value{color:var(--accent-b);font-weight:900;font-size:26px}
+.stat-box .label{color:rgba(236,245,255,0.78);font-size:14px;margin-top:6px}
+
+/* Small polish: separator line lighter */
+.result-card hr{border-color:rgba(255,255,255,0.04)}
+
+/* Aumentar legibilidad en el bloque de resultados */
+.result-card .card-header h5{font-size:18px;color:var(--text-main);font-weight:800}
+.result-card .text-muted.small{color:rgba(236,245,255,0.78);font-size:14px}
+.result-card strong{font-size:15px;color:var(--text-main)}
+.iata-badge{font-size:14px;padding:8px 10px}
+
+/* Aumentar tamaño de títulos del formulario y placeholders */
+.hero-title{font-size:34px}
+.form-select-like .form-control{font-size:16px}
+
+/* Make important text slightly brighter for clarity */
+.important-text{color:#ffffff;font-weight:700}
+
+
